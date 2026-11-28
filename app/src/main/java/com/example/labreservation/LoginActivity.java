@@ -88,33 +88,46 @@ public class LoginActivity extends AppCompatActivity {
             }
         });
 
-        findViewById(R.id.tvForgotPassword).setOnClickListener(v -> showForgotPasswordDialog());
+        findViewById(R.id.tvForgotPassword).setOnClickListener(v -> showChangePasswordDialog());
     }
 
-    private void showForgotPasswordDialog() {
+    private void showChangePasswordDialog() {
         View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_reset_password, null);
         EditText idView = dialogView.findViewById(R.id.etResetId);
+        EditText currentPasswordView =
+                dialogView.findViewById(R.id.etCurrentPassword);
         EditText newPasswordView = dialogView.findViewById(R.id.etResetPassword);
+        EditText confirmPasswordView =
+                dialogView.findViewById(R.id.etConfirmResetPassword);
 
         AlertDialog dialog = new AlertDialog.Builder(this)
-                .setTitle("Reset Password")
+                .setTitle("Change Password")
                 .setView(dialogView)
                 .setNegativeButton("Cancel", null)
-                .setPositiveButton("Reset", null)
+                .setPositiveButton("Change", null)
                 .create();
         dialog.setOnShowListener(dialogInterface -> dialog.getButton(AlertDialog.BUTTON_POSITIVE)
                 .setOnClickListener(view -> {
                     String id = idView.getText().toString().trim();
+                    String currentPassword = currentPasswordView.getText().toString();
                     String newPassword = newPasswordView.getText().toString();
+                    String confirmPassword = confirmPasswordView.getText().toString();
                     if (id.isEmpty()) {
                         idView.setError("Enter User ID");
-                    } else if (newPassword.length() < 6) {
-                        newPasswordView.setError("Minimum 6 characters");
-                    } else if (database.resetPassword(id, newPassword)) {
-                        Toast.makeText(this, "Password reset successfully", Toast.LENGTH_SHORT).show();
+                    } else if (currentPassword.isEmpty()) {
+                        currentPasswordView.setError("Enter your current password");
+                    } else if (!PasswordPolicy.isLongEnough(newPassword)) {
+                        newPasswordView.setError(
+                                "Minimum " + PasswordPolicy.MINIMUM_LENGTH + " characters");
+                    } else if (!PasswordPolicy.matches(newPassword, confirmPassword)) {
+                        confirmPasswordView.setError("Passwords do not match");
+                    } else if (database.changePassword(id, currentPassword, newPassword)) {
+                        Toast.makeText(this, "Password changed successfully",
+                                Toast.LENGTH_SHORT).show();
                         dialog.dismiss();
                     } else {
-                        idView.setError("User ID not found");
+                        currentPasswordView.setError(
+                                "User ID or current password is incorrect");
                     }
                 }));
         dialog.show();

@@ -81,7 +81,7 @@
             android:layout_width="wrap_content"
             android:layout_height="48dp"
             android:gravity="center_vertical"
-            android:text="Forgot Password?"
+            android:text="Change Password"
             android:textColor="#007E82"
             android:textSize="16sp"/>
 

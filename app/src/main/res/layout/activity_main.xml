@@ -27,12 +27,12 @@
 
         <ImageView
             android:id="@+id/ivWelcome"
-            android:layout_width="160dp"
-            android:layout_height="160dp"
-            android:src="@android:drawable/ic_menu_agenda"
-            android:contentDescription="Reservation illustration"
+            android:layout_width="240dp"
+            android:layout_height="180dp"
+            android:src="@drawable/illustration_campus"
+            android:contentDescription="Illustration of a campus lecture hall"
             android:scaleType="fitCenter"
-            android:layout_marginBottom="60dp"/>
+            android:layout_marginBottom="40dp"/>
 
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnLogin"

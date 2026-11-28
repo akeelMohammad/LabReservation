@@ -57,10 +57,10 @@ public class RegisterActivity extends AppCompatActivity {
             } else if (id.isEmpty()) {
                 userId.setError("Enter User ID");
 
-            } else if (pass.length() < 6) {
-                password.setError("Minimum 6 characters");
+            } else if (!PasswordPolicy.isLongEnough(pass)) {
+                password.setError("Minimum " + PasswordPolicy.MINIMUM_LENGTH + " characters");
 
-            } else if (!pass.equals(confirmPass)) {
+            } else if (!PasswordPolicy.matches(pass, confirmPass)) {
                 confirm.setError("Passwords do not match");
 
             } else {
